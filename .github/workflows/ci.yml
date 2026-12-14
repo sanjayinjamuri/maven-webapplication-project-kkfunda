@@ -1,0 +1,24 @@
+name: Simple Build and Deploy
+on:
+  workflow_dispatch 
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+  
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Verify Java
+        run: java --version
+
+      - name: Build Maven Artifact
+        run: mvn clean package
