@@ -18,7 +18,10 @@ jobs:
           cache: maven
 
       - name: Verify Java
-        run: java --version
+        run: java --version 
+
+      - name: installing maven
+        run: sudo yum install maven -y  
 
       - name: Build Maven Artifact
         run: mvn clean package 
