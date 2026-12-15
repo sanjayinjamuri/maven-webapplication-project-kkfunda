@@ -4,7 +4,7 @@ on:
 
 jobs:
   build:
-    runs-on: build
+    runs-on: sanjay
 
     steps:
       - uses: actions/checkout@v7
