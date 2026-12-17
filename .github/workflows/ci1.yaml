@@ -4,7 +4,7 @@ on:
 
 jobs:
   Compile:
-    runs-on: self-hosted
+    runs-on: sanjay
     steps:
       - uses: actions/checkout@v7
   
