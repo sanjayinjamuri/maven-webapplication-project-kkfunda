@@ -33,7 +33,7 @@ jobs:
   
   sonarqube:
     runs-on: sanju
-    needs: [Compile, sonarqube]
+    needs: sonarqube
 
     steps:
       - uses: actions/checkout@v7
