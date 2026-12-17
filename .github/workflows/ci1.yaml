@@ -17,5 +17,11 @@ jobs:
           cache: maven
 
       - name: Verify Java
-        run: java --version 
+        run: java --version
+      - name: install the maven
+        run: |
+        sudo apt update -y
+        sudo apt install maven -y  
+      - name: build a package
+        run: mvn clean package   
       
