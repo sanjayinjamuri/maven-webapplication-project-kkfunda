@@ -45,7 +45,7 @@ jobs:
   
   security-check: 
     runs-on: sanju
-    needs: [sonarqube,trivy] 
+    needs: [compile,sonarqube] 
     steps:
       - uses: actions/checkout@v7
       - name: install the trivy 
