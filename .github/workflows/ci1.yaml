@@ -32,12 +32,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup Java
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '25'
-
       - name: SonarQube analysis
         run: |
           mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar \
