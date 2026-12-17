@@ -41,7 +41,7 @@ jobs:
     runs-on: sanju
     needs: sonarqube
     steps:
-      - uses: actions/checkout@
+      - uses: actions/checkout@v7
       - name: install the trivy 
         run: |
          sudo apt-get install -y wget gnupg
