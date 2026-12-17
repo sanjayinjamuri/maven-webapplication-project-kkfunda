@@ -24,19 +24,13 @@ jobs:
          sudo apt install maven -y  
       - name: build a package
         run: mvn clean package 
-      - name: Verify build output
-        run: |
-         pwd
-          ls -lh
-          ls -lh target/
-          find target -type f    
+       
   
   sonarqube:
     runs-on: sanju
     needs: Compile 
 
     steps:
-      - uses: actions/checkout@v7
 
       - name: SonarQube analysis 
         run: mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar
