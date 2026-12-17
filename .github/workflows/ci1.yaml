@@ -24,4 +24,13 @@ jobs:
          sudo apt install maven -y  
       - name: build a package
         run: mvn clean package   
+  sonarqube:
+     runs-on: sanju
+     needs: Compile
+
+     steps:
+      - uses: actions/checkout@v7
+      
+      - name: Generating sonarqube report 
+        run: mvn sonar:sonar       
       
