@@ -23,7 +23,13 @@ jobs:
          sudo apt update -y
          sudo apt install maven -y  
       - name: build a package
-        run: mvn clean package   
+        run: mvn clean package 
+      - name: Verify build output
+        run: |
+         pwd
+          ls -lh
+          ls -lh target/
+          find target -type f    
   
   sonarqube:
     runs-on: sanju
