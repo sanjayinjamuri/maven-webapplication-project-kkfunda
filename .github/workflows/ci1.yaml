@@ -33,7 +33,7 @@ jobs:
   
   sonarqube:
     runs-on: sanju
-    needs: sonarqube
+    needs: Compile 
 
     steps:
       - uses: actions/checkout@v7
@@ -45,7 +45,7 @@ jobs:
   
   security-check: 
     runs-on: sanju
-    needs: sonarqube
+    needs: [sonarqube,trivy] 
     steps:
       - uses: actions/checkout@v7
       - name: install the trivy 
