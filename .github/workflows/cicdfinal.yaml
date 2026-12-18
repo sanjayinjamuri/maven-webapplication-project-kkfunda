@@ -23,4 +23,14 @@ jobs:
          sudo apt update -y
          sudo apt install maven -y  
       - name: build a package
-        run: mvn clean package 
+        run: mvn clean package
+  sonarqube:
+    runs-on: sanju
+    needs: Compile 
+
+    steps:
+
+      - name: SonarQube analysis 
+        run: mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar
+        env:
+         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
