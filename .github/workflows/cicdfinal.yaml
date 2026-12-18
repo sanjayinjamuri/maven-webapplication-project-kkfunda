@@ -39,3 +39,18 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+  
+  security-check: 
+    runs-on: sanju
+
+    needs: sonarqube 
+    steps:
+      - name: install the trivy 
+        run: |
+         sudo apt-get install -y wget gnupg
+         wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+         echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee -a /etc/apt/sources.list.d/trivy.list
+         sudo apt-get update -y
+         sudo apt-get install -y trivy
+      - name: Trivy fs scan  
+        run:  trivy fs . --format json --output trivy-report.json        
