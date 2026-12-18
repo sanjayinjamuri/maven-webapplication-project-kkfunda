@@ -54,3 +54,17 @@ jobs:
          sudo apt-get install -y trivy
       - name: Trivy fs scan  
         run:  trivy fs . --format json --output trivy-report.json        
+
+  docker-build:
+    runs-on: sanju
+    needs: security-check
+    steps:
+     # - uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: |
+          docker build -t ${{ secrets.Docker_Repository }}:${{ github.sha }} .
+    
+      - name: Push images to Docker Hub
+        run: |
+          docker push ${{ secrets.Docker_Repository }}:${{ github.sha }}
