@@ -32,7 +32,7 @@ jobs:
     steps:
       - name: Check SonarQube connectivity
         run: |
-         curl -f http://43.204.142.73:9000/api/system/status    
+         curl -f http://3.111.30.35:9000/api/system/status    
       - name: SonarQube analysis
         run: |
           mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar 
