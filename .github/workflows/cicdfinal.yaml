@@ -1,4 +1,4 @@
-name: CICD final pipeline
+name: CICD final pipeline 3
 on:
  workflow_dispatch
 
